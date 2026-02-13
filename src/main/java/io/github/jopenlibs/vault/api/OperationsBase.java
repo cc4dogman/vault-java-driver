@@ -47,7 +47,7 @@ public abstract class OperationsBase {
     }
 
     protected Rest getRest() {
-        return new Rest(config.getHttpClient());
+        return new Rest();
     }
 
     public interface EndpointOperation<T> {

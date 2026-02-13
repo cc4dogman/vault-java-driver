@@ -321,7 +321,10 @@ public class LogicalIT {
         assumeTrue(VaultVersion.greatThan("1.9.10"));
 
         final Vault vault = container.getRootVault();
-        final Map<String, Object> testMap = Map.of("value", "world", "test", "done");
+//        final Map<String, Object> testMap = Map.of("value", "world", "test", "done");
+        final Map<String, Object> testMap = new HashMap<>();
+        testMap.put("value", "world");
+        testMap.put("test", "done");
 
         vault.logical().write("secret/hello", testMap);
         final List<String> keys = vault.logical()

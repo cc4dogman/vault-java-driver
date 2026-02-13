@@ -123,7 +123,7 @@ public class LogicalResponse extends VaultResponse {
 
             if (operation.equals(logicalOperations.listSubKeys)) {
                 if (data.containsKey("subkeys")) {
-                    final var keys = Json.parse(data.get("subkeys")).asObject();
+                    final JsonObject keys = Json.parse(data.get("subkeys")).asObject();
                     this.listSubkeys.addAll(keys.names());
                 }
             }
